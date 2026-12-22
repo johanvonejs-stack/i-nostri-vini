@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#2b6a45">
 <title>I nostri vini</title>
-<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="I nostri vini"><meta name="theme-color" content="#2b6a45"><link rel="apple-touch-icon" href="img/icon-180.png"><link rel="icon" href="img/icon-180.png"><link rel="manifest" href="manifest.json"><script src="shim.js?v=1797949191"></script>
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="I nostri vini"><meta name="theme-color" content="#2b6a45"><link rel="apple-touch-icon" href="img/icon-180.png"><link rel="icon" href="img/icon-180.png"><link rel="manifest" href="manifest.json"><script src="shim.js?v=1797949544"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap" rel="stylesheet">
 <style>
@@ -48,7 +48,7 @@ button{cursor:pointer;background:none;border:0;padding:0}
 .sha button:active{transform:scale(.94);background:#ffffffc0}
 .sha button svg{width:22px;height:22px;fill:none;stroke:#111;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 #shGo{background:#2b6a45!important;color:#fff}#shGo svg{stroke:#fff}
-#ghFoot{display:block;margin:34px auto calc(var(--sb) + 110px);background:none;border:1px solid var(--line);color:var(--soft);font:500 12px/1 Archivo,system-ui,sans-serif;letter-spacing:.08em;text-transform:uppercase;padding:11px 16px;border-radius:99px}
+#ghFoot.ok{display:none}#ghFoot{display:block;margin:calc(-1 * (var(--sb) + 104px)) auto calc(var(--sb) + 110px);background:none;border:1px solid var(--line);color:var(--soft);font:500 12px/1 Archivo,system-ui,sans-serif;letter-spacing:.08em;text-transform:uppercase;padding:11px 16px;border-radius:99px}
 #ghKey{position:fixed;inset:0;z-index:90;background:#0007;display:flex;align-items:flex-end;justify-content:center;opacity:0;pointer-events:none;transition:opacity .3s}
 #ghKey.on{opacity:1;pointer-events:auto}
 #ghKey .ghk{background:var(--sheet);color:var(--ink);width:100%;max-width:520px;border-radius:24px 24px 0 0;padding:22px 20px calc(var(--sb) + 22px);transform:translateY(30px);transition:transform .45s var(--calm)}
@@ -67,7 +67,7 @@ body.intro .xtra,body.intro #ghFoot{animation:tagIn 1.2s var(--calm) 3.4s both}
 .top h1.logo small{font-family:Archivo,system-ui,sans-serif;font-stretch:100%;font-weight:500;font-size:10.5px;letter-spacing:.22em;text-transform:uppercase;align-self:flex-end;margin:12px -.22em 0 0;opacity:.92}
 .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .top h1 span{display:block;font-stretch:125%;font-weight:200;text-transform:none;letter-spacing:-.02em;font-size:.27em;line-height:1.05;margin:12px 0 0 3px;letter-spacing:-.02em}
-.grid{max-width:1100px;margin:auto;padding:30px 22px calc(var(--sb) + 130px);display:grid;grid-template-columns:repeat(auto-fill,minmax(min(45%,240px),1fr));gap:34px 14px}
+.grid{max-width:1100px;margin:auto;padding:30px 22px 0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(45%,240px),1fr));gap:34px 14px}
 .card{text-align:left;display:flex;flex-direction:column;opacity:0;transform:translate3d(0,18px,0) scale(.98);transition:opacity .6s ease,transform var(--spd,.7s) var(--sp,var(--calm));transition-delay:calc(var(--i)*40ms)}
 .card.shown{opacity:1;transform:none}
 .ph{aspect-ratio:4/5;border-radius:8px;overflow:hidden;position:relative;transition:transform .45s var(--calm)}
@@ -780,7 +780,7 @@ setTimeout(()=>document.body.classList.remove("intro"),7000);db.collection("wine
 window.APP={get wines(){return wines},get cur(){return cur},img,esc,kr,SCALES,$,openEdit};
 }
 </script>
-<script src="extras.js?v=1797949191"></script>
+<script src="extras.js?v=1797949544"></script>
 <script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
 </body>
 </html>

@@ -59,6 +59,6 @@ function keySheet(){
    try{localStorage.setItem("gh-token",v)}catch(e){m.textContent="Kunne ikke gemme nøglen i browseren.";return}
    el.querySelector("#ghTok").value="";m.textContent="";el.classList.remove("on");foot();pull().catch(()=>{})}}
  el.querySelector("#ghMsg").textContent="";requestAnimationFrame(()=>el.classList.add("on"))}
-function foot(){let f=document.getElementById("ghFoot");if(!f){f=document.createElement("button");f.id="ghFoot";f.onclick=keySheet;(document.querySelector("main")||document.body).appendChild(f)}f.textContent=tok()?"GitHub forbundet ✓":"Forbind GitHub"}
+function foot(){let f=document.getElementById("ghFoot");if(!f){f=document.createElement("button");f.id="ghFoot";f.onclick=keySheet;(document.querySelector("main")||document.body).appendChild(f)}f.textContent=tok()?"GitHub forbundet ✓":"Forbind GitHub";f.classList.toggle("ok",!!tok())}
 addEventListener("DOMContentLoaded",foot);
 })();

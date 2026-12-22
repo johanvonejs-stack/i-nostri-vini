@@ -14,7 +14,7 @@ const shape=i=>`<svg viewBox="0 0 24 24" class="shp${i}">${SH[i]}</svg>`;
 
 /* ---------- styles ---------- */
 document.head.appendChild(E("style",null,`
-.xtra{display:flex;justify-content:center;gap:6px;margin:30px 0 0;opacity:.85}
+.xtra{display:flex;justify-content:center;gap:6px;margin:26px 0 calc(var(--sb) + 120px);opacity:.85}
 .xp{height:30px;padding:0 12px 0 10px;border-radius:99px;border:0;display:inline-flex;align-items:center;gap:8px;color:#fff;font:500 11.5px/1 Archivo,system-ui,sans-serif;letter-spacing:.02em;background:#ffffff14;backdrop-filter:blur(18px) saturate(1.6);-webkit-backdrop-filter:blur(18px) saturate(1.6);box-shadow:inset 0 .5px 0 #ffffff70,inset 0 0 0 .5px #ffffff38;transition:transform .3s var(--ios)}
 .xp:active{transform:scale(.94)}.xp svg{width:14px;height:14px;fill:none;stroke:#fff;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .xov{position:fixed;inset:0;z-index:80;opacity:0;pointer-events:none;transition:opacity .45s var(--calm)}
