@@ -22,13 +22,13 @@ document.head.appendChild(E("style",null,`
 /* random */
 #rnd{background:#0f2a1c;display:grid;place-items:center;text-align:center;transition:opacity .55s var(--calm)}
 #rnd .rc,#rnd .rl{transition:transform .7s cubic-bezier(.22,1.4,.36,1),opacity .4s ease}
-#rnd.out .rc{transform:translate3d(0,-30px,0) scale(1.08) rotate(0);opacity:0;transition:transform .55s var(--calm),opacity .4s ease}#rnd.out .rl,#rnd.out .hint{opacity:0;transition:opacity .25s}
-#rnd .rc{width:min(64vw,300px);aspect-ratio:4/5;border-radius:22px;overflow:hidden;background:#2b6a45;box-shadow:0 30px 60px #0007;transform:scale(.8) rotate(-4deg);transition:transform .7s cubic-bezier(.22,1.4,.36,1)}
+#rnd.out .rc{transform:translate3d(0,-30px,0) scale(1.08) rotate(0);opacity:0;transition:transform .55s var(--calm),opacity .4s ease}#rnd.out .rl,#rnd.out .rx{opacity:0;transition:opacity .25s}
+#rnd .rc{margin:0 auto;width:min(64vw,300px);aspect-ratio:4/5;border-radius:22px;overflow:hidden;background:#2b6a45;box-shadow:0 30px 60px #0007;transform:scale(.8) rotate(-4deg);transition:transform .7s cubic-bezier(.22,1.4,.36,1)}
 #rnd.on .rc{transform:scale(1) rotate(-2deg)}#rnd .rc img{width:100%;height:100%;object-fit:cover;display:block}
 #rnd .rc.tick{animation:tick .16s ease}@keyframes tick{50%{transform:scale(.965) rotate(-1deg)}}
 #rnd .rl{margin-top:26px;min-height:96px}#rnd .rl small{display:block;font-size:12.5px;letter-spacing:.2em;text-transform:uppercase;opacity:.75;margin-bottom:8px}
 #rnd .rl b{display:block;font-weight:900;font-stretch:62%;text-transform:uppercase;font-size:clamp(44px,13vw,70px);line-height:.88;color:#ff2d1a;transition:opacity .2s}
-#rnd .hint{position:absolute;bottom:calc(var(--sb) + 30px);left:0;right:0;font-size:13px;opacity:.6}
+#rnd .rx{position:absolute;top:calc(var(--st) + 12px);right:12px;width:42px;height:42px;border:0;border-radius:50%;display:grid;place-items:center;background:#ffffff26;box-shadow:inset 0 0 0 .5px #ffffff4d}#rnd .rx:active{transform:scale(.88)}#rnd .rx svg{width:20px;height:20px;stroke:#fff;stroke-width:2;fill:none;stroke-linecap:round}
 /* wrapped */
 #wr{background:#000;color:#fff;--ac:#fff;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none;bottom:auto;height:calc(100lvh + 120px);transition:opacity .45s var(--calm),background-color .5s ease,color .3s ease}
 #wr .sl{bottom:120px}
@@ -113,24 +113,24 @@ const logo=document.querySelector(".top h1.logo");
 const gridEl=$("grid");if(gridEl&&!document.querySelector(".xtra")){const r=E("div","xtra",`<button class="xp" id="rndBtn"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="4"/><circle cx="8.5" cy="8.5" r="1.2" fill="#fff"/><circle cx="15.5" cy="15.5" r="1.2" fill="#fff"/><circle cx="12" cy="12" r="1.2" fill="#fff"/></svg>Ryst for en vin</button><button class="xp" id="wrBtn"><svg viewBox="0 0 24 24"><path d="M12 3v18M3 12h18M6 6l12 12M18 6 6 18"/></svg>Wrapped ${YEAR}</button>`);gridEl.after(r)}
 
 /* ================= RYST FOR EN VIN ================= */
-const rnd=E("div","xov",`<div><div class="rc"><img alt=""></div><div class="rl"><small>Ryster reolen…</small><b>&nbsp;</b></div></div><div class="hint">Tryk for at lukke</div>`);rnd.id="rnd";document.body.appendChild(rnd);
-let rolling=false;
+const rnd=E("div","xov",`<div><div class="rc"><img alt=""></div><div class="rl"><small>Ryster reolen…</small><b>&nbsp;</b></div></div><button class="rx" aria-label="Luk"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button>`);rnd.id="rnd";document.body.appendChild(rnd);
+let rolling=false,rollId=0;
 const dec=src=>new Promise(r=>{const i=new Image();i.src=src;(i.decode?i.decode():Promise.reject()).then(()=>r(i),()=>{i.complete?r(i):(i.onload=i.onerror=()=>r(i))})});
 async function roll(){
  if(rolling||APP.cur)return;const all=real().filter(w=>pic(w));if(!all.length)return;
- rolling=true;const pool=all.filter(w=>(Number(w.stock)||0)>0);const cand=pool.length?pool:all;
+ rolling=true;const my=++rollId,gone=()=>my!==rollId;const pool=all.filter(w=>(Number(w.stock)||0)>0);const cand=pool.length?pool:all;
  const pick=cand[Math.floor(Math.random()*cand.length)];
  const im=rnd.querySelector("img"),rc=rnd.querySelector(".rc"),lb=rnd.querySelector(".rl b"),sm=rnd.querySelector(".rl small");
  sm.textContent="Ryster reolen…";lb.innerHTML="&nbsp;";rnd.classList.remove("out");
  const ready=Promise.race([Promise.all(all.map(w=>dec(pic(w)))),sleep(1800)]);
- rnd.classList.add("on");await ready;let t=55,k=Math.floor(Math.random()*all.length);
- while(t<420){k=(k+1)%all.length;const w=all[k];im.src=pic(w);lb.textContent=w.name;rc.classList.remove("tick");void rc.offsetWidth;rc.classList.add("tick");await sleep(t);t*=1.17}
+ rnd.classList.add("on");await ready;if(gone())return;let t=55,k=Math.floor(Math.random()*all.length);
+ while(t<420){k=(k+1)%all.length;const w=all[k];im.src=pic(w);lb.textContent=w.name;rc.classList.remove("tick");void rc.offsetWidth;rc.classList.add("tick");await sleep(t);if(gone())return;t*=1.17}
  im.src=pic(pick);lb.textContent=pick.name;sm.textContent="I aften drikker I";rc.classList.remove("tick");void rc.offsetWidth;rc.classList.add("tick");
- await Promise.all([sleep(1500),dec(pic(pick))]);
+ await Promise.all([sleep(1500),dec(pic(pick))]);if(gone())return;
  /* vinen åbner under overlayet, mens kortet løfter sig og overlayet toner ud */
  location.hash="#vin-"+pick.id;await new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)));
- rnd.classList.add("out");rnd.classList.remove("on");await sleep(600);rnd.classList.remove("out");rolling=false}
-rnd.onclick=()=>{if(!rolling)rnd.classList.remove("on")};
+ rnd.classList.add("out");rnd.classList.remove("on");await sleep(600);if(!gone()){rnd.classList.remove("out");rolling=false}}
+rnd.querySelector(".rx").onclick=e=>{e.stopPropagation();rollId++;rolling=false;rnd.classList.remove("on","out")};
 let motionOn=false,lastShake=0,lastA=null;
 function onMotion(e){const a=e.accelerationIncludingGravity;if(!a)return;if(lastA){const d=Math.abs(a.x-lastA.x)+Math.abs(a.y-lastA.y)+Math.abs(a.z-lastA.z);const now=Date.now();if(d>34&&now-lastShake>2500&&!document.querySelector(".xov.on")&&!document.querySelector(".sheet.on")){lastShake=now;roll()}}lastA={x:a.x,y:a.y,z:a.z}}
 const needPerm=typeof DeviceMotionEvent!=="undefined"&&typeof DeviceMotionEvent.requestPermission==="function";
