@@ -256,5 +256,24 @@
   "type": "Rødvin",
   "vineAge": "",
   "vintage": 2024
+ },
+ {
+  "id": "wmxyib4vwaa51",
+  "status": "pending",
+  "name": "",
+  "images": [
+   {
+    "id": "umxyib0au414p",
+    "kind": "bottle"
+   },
+   {
+    "id": "umxyiaqix2lts",
+    "kind": "label"
+   }
+  ],
+  "stock": 1,
+  "tried": false,
+  "rating": 0,
+  "createdAt": 1797932029820
  }
 ]
