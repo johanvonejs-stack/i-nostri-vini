@@ -1,0 +1,260 @@
+[
+ {
+  "ageing": "Ståltanke og cementtanke",
+  "alc": "",
+  "appellation": "Vin de France",
+  "country": "Frankrig",
+  "createdAt": 1797872730000,
+  "food": "Burger, pasta, hverdagsmad (forslag)",
+  "grapes": "Grenache, Carignan, Merlot",
+  "id": "balmevdf",
+  "images": [
+   {
+    "id": "49430e197755e5671d5933764c2e6e51",
+    "kind": "lifestyle"
+   },
+   {
+    "id": "84a9dc08eb1c218dfa6c9a62885d72bf",
+    "kind": "studio"
+   }
+  ],
+  "name": "Vin de France",
+  "notes": "",
+  "organic": true,
+  "price": 135,
+  "producer": "Domaine Élodie Balme",
+  "production": "Spontangæring, ingen filtrering eller klaring, lidt svovl ved aftapning",
+  "rating": 4,
+  "region": "Rhône",
+  "shop": "Vintro",
+  "shopUrl": "https://www.vintrovin.dk/products/2025-vin-de-france",
+  "size": "0,75 L",
+  "so2": "Under 35 mg/L",
+  "stock": 1,
+  "summary": "Élodie Balmes letteste og mest umiddelbare røde. Grenache og Carignan giver lidt krop, Merlot gør den rund og frugtig – lyse røde bær og jordbær. En hverdagsvin, der er nem at drikke.",
+  "tried": true,
+  "type": "Rødvin",
+  "vineAge": "",
+  "vintage": 2025
+ },
+ {
+  "ageing": "",
+  "alc": "18 %",
+  "appellation": "Vermouth di Torino Superiore",
+  "country": "Italien",
+  "createdAt": 1797922810000,
+  "food": "På is med citron- eller appelsinskal, eller i en cocktail",
+  "grapes": "Cortese (basisvin)",
+  "id": "bertobianco",
+  "images": [
+   {
+    "id": "d3fdaff99769210eca82c6492cc55567",
+    "kind": "lifestyle"
+   },
+   {
+    "id": "1f9764d7c8538fd650ae2a5cdfdd3e68",
+    "kind": "studio"
+   },
+   {
+    "id": "2014ce3dc96d617fe63802077114e968",
+    "kind": "bottle"
+   },
+   {
+    "id": "00b53f184333c9f9da0617290d8a3902",
+    "kind": "label"
+   }
+  ],
+  "name": "Bèrto Bianco",
+  "notes": "",
+  "organic": false,
+  "price": 195,
+  "producer": "Distilleria Quaglia",
+  "production": "Basisvin af Cortese aromatiseret med malurt, citronmelisse, kanel, muskatnød, ingefær, salvie og gurkemeje",
+  "rating": 4,
+  "region": "Piemonte",
+  "shop": "Vintro",
+  "shopUrl": "https://www.vintrovin.dk/products/quaglia-berto-bianco-vermouth",
+  "size": "0,75 L",
+  "so2": "",
+  "stock": 1,
+  "summary": "Let, hvid vermouth fra Piemonte efter en opskrift fra 1930'erne. Hvide blomster, vanilje, kanel og rosiner, en lille bitterhed og frisk syre. Drik den på is med en skive citron eller appelsinskal.",
+  "tried": true,
+  "type": "Vermouth",
+  "vineAge": "",
+  "vintage": null
+ },
+ {
+  "ageing": "6 måneder i glasfibertanke",
+  "alc": "10 %",
+  "appellation": "Vin de France",
+  "country": "Frankrig",
+  "createdAt": 1797872710000,
+  "food": "Pizza, kylling, charcuteri, oste (forslag)",
+  "grapes": "Chenin Blanc 45 %, Gamay 30 %, Groslot 15 %, Cabernet Sauvignon 10 %",
+  "id": "copines23",
+  "images": [
+   {
+    "id": "79e2a42f2930f00645ce279b1874d3dd",
+    "kind": "lifestyle"
+   },
+   {
+    "id": "af9271deb3834f9ba39a5ee2e18a0b99",
+    "kind": "studio"
+   }
+  ],
+  "name": "Les Copines Aussi",
+  "notes": "",
+  "organic": true,
+  "price": 135,
+  "producer": "Les Sablonnettes",
+  "production": "Håndhøstet",
+  "rating": 0,
+  "region": "Loire (Anjou)",
+  "shop": "Vintro",
+  "shopUrl": "https://www.vintrovin.dk/products/2023-les-copains-aussi",
+  "size": "0,75 L",
+  "so2": "Ingen tilsat svovl",
+  "stock": 1,
+  "summary": "Let, frisk og saftig naturvin, hvor næsten halvdelen er den hvide drue Chenin. Det giver en tør, frugtig og syrlig rødvin med næsten ingen tannin, kun 10 % alkohol. Serveres gerne let kølet.",
+  "tried": false,
+  "type": "Rødvin",
+  "vineAge": "50 år",
+  "vintage": 2023
+ },
+ {
+  "ageing": "6 måneder i glasfibertanke",
+  "alc": "11 %",
+  "appellation": "Vin de France",
+  "country": "Frankrig",
+  "createdAt": 1797872720000,
+  "food": "Pizza, pasta med tomat, hvidt kød (forslag)",
+  "grapes": "Gamay, Groslot, Cabernet Sauvignon, lidt Chenin",
+  "id": "menard23",
+  "images": [
+   {
+    "id": "aeb2faa3deabe6c405bfb93083dcb87e",
+    "kind": "lifestyle"
+   },
+   {
+    "id": "596961ec155163079207d7007d434e6e",
+    "kind": "studio"
+   }
+  ],
+  "name": "Ménard Le Rouge",
+  "notes": "",
+  "organic": true,
+  "price": 135,
+  "producer": "Les Sablonnettes",
+  "production": "Håndhøstet, hele klaser",
+  "rating": 0,
+  "region": "Loire (Anjou)",
+  "shop": "Vintro",
+  "shopUrl": "https://www.vintrovin.dk/products/2023-menard-le-rouge",
+  "size": "0,75 L",
+  "so2": "Ingen tilsat svovl",
+  "stock": 1,
+  "summary": "Saftig og let rød, hvor druerne lægges i lag i tanken som en mille-feuille. Rød frugt, frisk syre og bløde tanniner – en nem, glad vin, der også er god let kølet. Opkaldt efter bedstefar Auguste Ménard (deraf det røde overskæg).",
+  "tried": false,
+  "type": "Rødvin",
+  "vineAge": "",
+  "vintage": 2023
+ },
+ {
+  "ageing": "",
+  "alc": "11,5 %",
+  "appellation": "DO Cava",
+  "country": "Spanien",
+  "createdAt": 1797922800000,
+  "food": "Aperitif, tapas, skaldyr og let fisk (forslag)",
+  "grapes": "Macabeo 75 %, Chardonnay 25 %",
+  "id": "vegamedien",
+  "images": [
+   {
+    "id": "8e58818be32bf78b1b722a307194f92f",
+    "kind": "lifestyle"
+   },
+   {
+    "id": "b4fc00c302329530b12ae963a5f87513",
+    "kind": "studio"
+   },
+   {
+    "id": "514004cc891545027a0a78476405a836",
+    "kind": "bottle"
+   },
+   {
+    "id": "539ed34b82430b1bf8b00386bfec4e19",
+    "kind": "label"
+   }
+  ],
+  "name": "Vega Medién Brut",
+  "notes": "",
+  "organic": true,
+  "price": null,
+  "producer": "Cavas Marevia",
+  "production": "Traditionel metode med anden gæring på flaske, økologisk og vegansk",
+  "rating": 0,
+  "region": "Valencia (Requena)",
+  "scales": {
+   "clarity": 1,
+   "dry": 2,
+   "tannin": 1
+  },
+  "shop": "Mahlers Vinhandel",
+  "shopUrl": "",
+  "size": "0,75 L",
+  "so2": "",
+  "stock": 1,
+  "summary": "Økologisk cava fra højsletten ved Requena vest for Valencia. Frisk og tør med citrus, grøn æble og lidt stenfrugt, fin og livlig mousse. Lavet til Mahlers Vinhandel. Serveres ved 6–8 °C.",
+  "tried": false,
+  "type": "Bobler",
+  "vineAge": "",
+  "vintage": null
+ },
+ {
+  "ageing": "",
+  "alc": "12,5 %",
+  "appellation": "Piemonte DOC Grignolino",
+  "country": "Italien",
+  "createdAt": 1797878177497,
+  "food": "Salami, prosciutto, antipasti – gerne let kølet (forslag)",
+  "grapes": "Grignolino 100 %",
+  "id": "wmxxm8w61olm6",
+  "images": [
+   {
+    "id": "32f0317df483d872bdf28443b14c0273",
+    "kind": "lifestyle"
+   },
+   {
+    "id": "9d9ff7bb98e6dbe66ef9b83fa79ee5d7",
+    "kind": "bottle"
+   },
+   {
+    "id": "2cdc8389f7562cb0f0052d6a1c08b4d1",
+    "kind": "label"
+   }
+  ],
+  "name": "Gino",
+  "notes": "",
+  "organic": false,
+  "price": null,
+  "producer": "F.lli Omedè",
+  "production": "",
+  "rating": 5,
+  "region": "Piemonte (Monferrato)",
+  "scales": {
+   "clarity": 2,
+   "dry": 4,
+   "tannin": 4
+  },
+  "shop": "Isola",
+  "shopUrl": "",
+  "size": "0,75 L",
+  "so2": "",
+  "stock": 1,
+  "summary": "Let og frisk Grignolino fra brødrene Gabriele og Emilio Omedè i Castell'Alfero. Lys rubinrød med vilde jordbær, rosenblade og hvid peber, sprød syre og fine, lidt kantede tanniner. Gerne let kølet.",
+  "tried": true,
+  "type": "Rødvin",
+  "vineAge": "",
+  "vintage": 2024
+ }
+]
