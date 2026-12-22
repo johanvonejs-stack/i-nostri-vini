@@ -35,7 +35,12 @@
   "tried": true,
   "type": "Rødvin",
   "vineAge": "",
-  "vintage": 2025
+  "vintage": 2025,
+  "scales": {
+   "clarity": 2,
+   "dry": 5,
+   "tannin": 3
+  }
  },
  {
   "ageing": "",
@@ -81,7 +86,12 @@
   "tried": true,
   "type": "Vermouth",
   "vineAge": "",
-  "vintage": null
+  "vintage": null,
+  "scales": {
+   "clarity": 1,
+   "dry": 5,
+   "tannin": 1
+  }
  },
  {
   "ageing": "6 måneder i glasfibertanke",
@@ -119,7 +129,12 @@
   "tried": false,
   "type": "Rødvin",
   "vineAge": "50 år",
-  "vintage": 2023
+  "vintage": 2023,
+  "scales": {
+   "clarity": 4,
+   "dry": 5,
+   "tannin": 2
+  }
  },
  {
   "ageing": "6 måneder i glasfibertanke",
@@ -157,7 +172,12 @@
   "tried": false,
   "type": "Rødvin",
   "vineAge": "",
-  "vintage": 2023
+  "vintage": 2023,
+  "scales": {
+   "clarity": 5,
+   "dry": 5,
+   "tannin": 3
+  }
  },
  {
   "ageing": "",
@@ -301,6 +321,11 @@
   "shop": "Vintro",
   "shopUrl": "https://www.vintrovin.dk/products/2020-sancho-panza",
   "price": 295,
-  "notes": ""
+  "notes": "",
+  "scales": {
+   "clarity": 5,
+   "dry": 3,
+   "tannin": 4
+  }
  }
 ]
