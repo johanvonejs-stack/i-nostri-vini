@@ -9,7 +9,7 @@ const real=()=>APP.wines.filter(w=>w.status!=="pending");
 const pic=w=>{const p=(w.images||[])[0];return p?img(p.id):""};
 const YEAR=new Date().getFullYear();
 const SH=['<path d="M12 3 22 20H2z"/>','<path d="M12 2 22 12 12 22 2 12z"/>','<circle cx="12" cy="12" r="10"/>','<rect x="3" y="3" width="18" height="18" rx="2"/>'];
-const COL=["#ff2d1a","#1f4fd1","#e8a317","#2b6a45"];
+const COL=["#ff2d1a","#1f4fd1","#e8a317","#7b3fb0"];
 const shape=i=>`<svg viewBox="0 0 24 24" class="shp${i}">${SH[i]}</svg>`;
 
 /* ---------- styles ---------- */
