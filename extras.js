@@ -14,9 +14,9 @@ const shape=i=>`<svg viewBox="0 0 24 24" class="shp${i}">${SH[i]}</svg>`;
 
 /* ---------- styles ---------- */
 document.head.appendChild(E("style",null,`
-.xtra{display:flex;justify-content:center;gap:10px;margin:22px 0 4px;animation:tagIn 1s var(--calm) 3.2s both}
-.xp{height:40px;padding:0 16px 0 13px;border-radius:99px;border:0;display:inline-flex;align-items:center;gap:8px;color:#fff;font:500 13px/1 Archivo,system-ui,sans-serif;letter-spacing:.01em;background:#ffffff1f;backdrop-filter:blur(18px) saturate(1.6);-webkit-backdrop-filter:blur(18px) saturate(1.6);box-shadow:inset 0 .5px 0 #ffffff70,inset 0 0 0 .5px #ffffff38;transition:transform .3s var(--ios)}
-.xp:active{transform:scale(.94)}.xp svg{width:18px;height:18px;fill:none;stroke:#fff;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.xtra{display:flex;justify-content:center;gap:6px;margin:30px 0 0;opacity:.85}
+.xp{height:30px;padding:0 12px 0 10px;border-radius:99px;border:0;display:inline-flex;align-items:center;gap:8px;color:#fff;font:500 11.5px/1 Archivo,system-ui,sans-serif;letter-spacing:.02em;background:#ffffff14;backdrop-filter:blur(18px) saturate(1.6);-webkit-backdrop-filter:blur(18px) saturate(1.6);box-shadow:inset 0 .5px 0 #ffffff70,inset 0 0 0 .5px #ffffff38;transition:transform .3s var(--ios)}
+.xp:active{transform:scale(.94)}.xp svg{width:14px;height:14px;fill:none;stroke:#fff;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .xov{position:fixed;inset:0;z-index:80;opacity:0;pointer-events:none;transition:opacity .45s var(--calm)}
 .xov.on{opacity:1;pointer-events:auto}
 /* random */
@@ -34,7 +34,8 @@ document.head.appendChild(E("style",null,`
 #wr .wx{position:absolute;top:calc(var(--st) + 22px);right:10px;z-index:4;width:40px;height:40px;border:0;border-radius:50%;background:#0000;display:grid;place-items:center}
 #wr .wx svg{width:22px;height:22px;stroke:#fff;stroke-width:2;fill:none;stroke-linecap:round}
 #wr .sl{position:absolute;inset:0;padding:calc(var(--st) + 84px) 26px calc(var(--sb) + 40px);display:flex;flex-direction:column;justify-content:center;opacity:0;transform:scale(1.04);transition:opacity .5s ease,transform .8s var(--calm);pointer-events:none}
-#wr .sl.on{opacity:1;transform:none;pointer-events:auto}
+#wr .sl.on{opacity:1;transform:none}
+.xov:not(.on),.xov:not(.on) *{pointer-events:none!important}
 #wr .k{font-size:15px;font-weight:500;letter-spacing:.02em;opacity:.9;margin:0 0 10px}
 #wr .H{font-weight:900;font-stretch:62%;text-transform:uppercase;line-height:.86;margin:0;font-size:clamp(56px,17vw,104px);letter-spacing:-.01em}
 #wr .N{font-weight:900;font-stretch:62%;line-height:.8;font-size:clamp(150px,52vw,260px);margin:0;font-variant-numeric:tabular-nums}
@@ -105,7 +106,7 @@ document.head.appendChild(E("style",null,`
 
 /* ---------- knapper på forsiden ---------- */
 const logo=document.querySelector(".top h1.logo");
-if(logo&&!document.querySelector(".xtra")){const r=E("div","xtra",`<button class="xp" id="rndBtn"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="4"/><circle cx="8.5" cy="8.5" r="1.2" fill="#fff"/><circle cx="15.5" cy="15.5" r="1.2" fill="#fff"/><circle cx="12" cy="12" r="1.2" fill="#fff"/></svg>Ryst for en vin</button><button class="xp" id="wrBtn"><svg viewBox="0 0 24 24"><path d="M12 3v18M3 12h18M6 6l12 12M18 6 6 18"/></svg>Wrapped ${YEAR}</button>`);logo.after(r)}
+const gridEl=$("grid");if(gridEl&&!document.querySelector(".xtra")){const r=E("div","xtra",`<button class="xp" id="rndBtn"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="4"/><circle cx="8.5" cy="8.5" r="1.2" fill="#fff"/><circle cx="15.5" cy="15.5" r="1.2" fill="#fff"/><circle cx="12" cy="12" r="1.2" fill="#fff"/></svg>Ryst for en vin</button><button class="xp" id="wrBtn"><svg viewBox="0 0 24 24"><path d="M12 3v18M3 12h18M6 6l12 12M18 6 6 18"/></svg>Wrapped ${YEAR}</button>`);gridEl.after(r)}
 
 /* ================= RYST FOR EN VIN ================= */
 const rnd=E("div","xov",`<div><div class="rc"><img alt=""></div><div class="rl"><small>Ryster reolen…</small><b>&nbsp;</b></div></div><div class="hint">Tryk for at lukke</div>`);rnd.id="rnd";document.body.appendChild(rnd);
@@ -123,9 +124,13 @@ async function roll(){
 rnd.onclick=()=>{if(!rolling)rnd.classList.remove("on")};
 let motionOn=false,lastShake=0,lastA=null;
 function onMotion(e){const a=e.accelerationIncludingGravity;if(!a)return;if(lastA){const d=Math.abs(a.x-lastA.x)+Math.abs(a.y-lastA.y)+Math.abs(a.z-lastA.z);const now=Date.now();if(d>34&&now-lastShake>2500&&!document.querySelector(".xov.on")&&!document.querySelector(".sheet.on")){lastShake=now;roll()}}lastA={x:a.x,y:a.y,z:a.z}}
-async function enableMotion(){if(motionOn)return;try{if(typeof DeviceMotionEvent!=="undefined"&&DeviceMotionEvent.requestPermission){const r=await DeviceMotionEvent.requestPermission();if(r!=="granted")return}addEventListener("devicemotion",onMotion);motionOn=true;try{localStorage.setItem("vin-shake","1")}catch(e){}}catch(e){}}
-try{if(localStorage.getItem("vin-shake")&&!(typeof DeviceMotionEvent!=="undefined"&&DeviceMotionEvent.requestPermission)){addEventListener("devicemotion",onMotion);motionOn=true}}catch(e){}
-$("rndBtn").onclick=()=>{enableMotion();roll()};
+const needPerm=typeof DeviceMotionEvent!=="undefined"&&typeof DeviceMotionEvent.requestPermission==="function";
+const remembered=()=>{try{return localStorage.getItem("vin-shake")==="1"}catch(e){return false}};
+function listen(){if(!motionOn){addEventListener("devicemotion",onMotion);motionOn=true}}
+async function enableMotion(){if(motionOn)return true;try{if(needPerm){const r=await DeviceMotionEvent.requestPermission();if(r!=="granted")return false}listen();try{localStorage.setItem("vin-shake","1")}catch(e){}return true}catch(e){return false}}
+/* iOS forlanger et tryk før sensoren må bruges igen efter genstart: bruger husker vi valget og slår den til ved første berøring */
+if(remembered()){if(!needPerm)listen();else{const first=()=>{removeEventListener("pointerup",first,true);enableMotion()};addEventListener("pointerup",first,true)}}
+$("rndBtn").onclick=async()=>{if(!motionOn&&needPerm)await enableMotion();else enableMotion();roll()};
 
 /* ================= VIN-WRAPPED ================= */
 const wr=E("div","xov");wr.id="wr";document.body.appendChild(wr);
@@ -184,7 +189,7 @@ let pd=0,px=0;
 wr.addEventListener("pointerdown",e=>{if(e.target.closest("button"))return;pd=Date.now();px=e.clientX;wPaused=Date.now()-wStart;clearTimeout(wT);const b=wr.querySelectorAll(".bars i b")[wi];if(b){const w=getComputedStyle(b).width;b.style.transition="none";b.style.width=w}});
 wr.addEventListener("pointerup",e=>{if(e.target.closest("button")||!pd)return;const held=Date.now()-pd;pd=0;
  if(held>280){const left=Math.max(500,wDur-wPaused);const b=wr.querySelectorAll(".bars i b")[wi];if(b&&wi<wS.length-1){b.style.transition=`width ${left}ms linear`;b.style.width="100%";wStart=Date.now()-wPaused;wT=setTimeout(()=>wShow(wi+1),left)}return}
- if(px<innerWidth*.3)wShow(wi-1);else if(wi<wS.length-1)wShow(wi+1)});
+ if(px<innerWidth*.3)wShow(wi-1);else if(wi<wS.length-1)wShow(wi+1);else wClose()});
 async function wShare(s){
  const W=1080,H=1920,c=document.createElement("canvas");c.width=W;c.height=H;const x=c.getContext("2d");
  try{await document.fonts.load('900 100px Archivo')}catch(e){}
