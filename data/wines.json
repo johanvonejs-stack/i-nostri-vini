@@ -259,9 +259,16 @@
  },
  {
   "id": "wmxyib4vwaa51",
-  "status": "pending",
-  "name": "",
+  "name": "Sancho Panza",
   "images": [
+   {
+    "id": "sancho18-life",
+    "kind": "lifestyle"
+   },
+   {
+    "id": "sancho18-studio",
+    "kind": "studio"
+   },
    {
     "id": "umxyib0au414p",
     "kind": "bottle"
@@ -274,25 +281,26 @@
   "stock": 1,
   "tried": false,
   "rating": 0,
-  "createdAt": 1797932029820
- },
- {
-  "id": "wmxyib5weuh1z",
-  "status": "pending",
-  "name": "",
-  "images": [
-   {
-    "id": "umxyib0au414p",
-    "kind": "bottle"
-   },
-   {
-    "id": "umxyiaqix2lts",
-    "kind": "label"
-   }
-  ],
-  "stock": 1,
-  "tried": false,
-  "rating": 0,
-  "createdAt": 1797932031134
+  "createdAt": 1797932029820,
+  "producer": "Il Tufiello (Guido & Igiea Zampaglione)",
+  "type": "Orangevin",
+  "vintage": 2018,
+  "country": "Italien",
+  "region": "Campania (Alta Irpinia, Calitri)",
+  "appellation": "IGT Campania Fiano",
+  "grapes": "Fiano 100 %",
+  "alc": "12 %",
+  "size": "0,75 L",
+  "organic": true,
+  "production": "Spontangæring med naturlig gær, 60 dages skindkontakt, ingen filtrering eller klaring",
+  "ageing": "Ca. 1 år på ståltank på bærmen, derefter 4–6 måneder på flaske",
+  "so2": "Ingen tilsat svovl",
+  "vineAge": "30 år, 700–800 m højde",
+  "food": "Hvidt kød som kanin og kylling, svampe, modne oste (forslag)",
+  "summary": "Orangevin af Fiano fra en gammel økologisk kornbedrift højt oppe i bjergene i Campania. 60 dage på skallerne giver gylden farve, saltede og mineralske noter og en cremet krop med lidt grip. Opkaldt efter Don Quijotes væbner. Hos Vintro findes 2020-årgangen.",
+  "shop": "Vintro",
+  "shopUrl": "https://www.vintrovin.dk/products/2020-sancho-panza",
+  "price": 295,
+  "notes": ""
  }
 ]
