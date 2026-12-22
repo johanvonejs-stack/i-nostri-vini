@@ -20,7 +20,9 @@ document.head.appendChild(E("style",null,`
 .xov{position:fixed;inset:0;z-index:80;opacity:0;pointer-events:none;transition:opacity .45s var(--calm)}
 .xov.on{opacity:1;pointer-events:auto}
 /* random */
-#rnd{background:#0f2a1cdd;backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);display:grid;place-items:center;text-align:center}
+#rnd{background:#0f2a1c;display:grid;place-items:center;text-align:center;transition:opacity .55s var(--calm)}
+#rnd .rc,#rnd .rl{transition:transform .7s cubic-bezier(.22,1.4,.36,1),opacity .4s ease}
+#rnd.out .rc{transform:translate3d(0,-30px,0) scale(1.08) rotate(0);opacity:0;transition:transform .55s var(--calm),opacity .4s ease}#rnd.out .rl,#rnd.out .hint{opacity:0;transition:opacity .25s}
 #rnd .rc{width:min(64vw,300px);aspect-ratio:4/5;border-radius:22px;overflow:hidden;background:#2b6a45;box-shadow:0 30px 60px #0007;transform:scale(.8) rotate(-4deg);transition:transform .7s cubic-bezier(.22,1.4,.36,1)}
 #rnd.on .rc{transform:scale(1) rotate(-2deg)}#rnd .rc img{width:100%;height:100%;object-fit:cover;display:block}
 #rnd .rc.tick{animation:tick .16s ease}@keyframes tick{50%{transform:scale(.965) rotate(-1deg)}}
@@ -28,36 +30,38 @@ document.head.appendChild(E("style",null,`
 #rnd .rl b{display:block;font-weight:900;font-stretch:62%;text-transform:uppercase;font-size:clamp(44px,13vw,70px);line-height:.88;color:#ff2d1a;transition:opacity .2s}
 #rnd .hint{position:absolute;bottom:calc(var(--sb) + 30px);left:0;right:0;font-size:13px;opacity:.6}
 /* wrapped */
-#wr{background:#000;color:#fff;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none}
+#wr{background:#000;color:#fff;--ac:#fff;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none;bottom:auto;height:calc(100lvh + 120px);transition:opacity .45s var(--calm),background-color .5s ease,color .3s ease}
+#wr .sl{bottom:120px}
 #wr .bars{position:absolute;top:calc(var(--st) + 10px);left:12px;right:12px;display:flex;gap:4px;z-index:3}
-#wr .bars i{flex:1;height:3px;border-radius:2px;background:#ffffff4d;overflow:hidden}#wr .bars i b{display:block;height:100%;width:0;background:#fff}
+#wr .bars i{flex:1;height:3px;border-radius:2px;background:color-mix(in srgb,currentColor 30%,transparent);overflow:hidden}#wr .bars i b{display:block;height:100%;width:0;background:currentColor}
 #wr .wx{position:absolute;top:calc(var(--st) + 22px);right:10px;z-index:4;width:40px;height:40px;border:0;border-radius:50%;background:#0000;display:grid;place-items:center}
-#wr .wx svg{width:22px;height:22px;stroke:#fff;stroke-width:2;fill:none;stroke-linecap:round}
+#wr .wx{color:inherit}#wr .wx svg{width:22px;height:22px;stroke:currentColor;stroke-width:2;fill:none;stroke-linecap:round}
 #wr .sl{position:absolute;inset:0;padding:calc(var(--st) + 84px) 26px calc(var(--sb) + 40px);display:flex;flex-direction:column;justify-content:center;opacity:0;transform:scale(1.04);transition:opacity .5s ease,transform .8s var(--calm);pointer-events:none}
 #wr .sl.on{opacity:1;transform:none}
 .xov:not(.on),.xov:not(.on) *{pointer-events:none!important}
-#wr .k{font-size:15px;font-weight:500;letter-spacing:.02em;opacity:.9;margin:0 0 10px}
+#wr .k{font-size:12px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;margin:0 0 16px;display:flex;align-items:center;gap:10px}#wr .k:before{content:"";width:22px;height:2px;background:var(--ac)}
 #wr .H{font-weight:900;font-stretch:62%;text-transform:uppercase;line-height:.86;margin:0;font-size:clamp(56px,17vw,104px);letter-spacing:-.01em}
-#wr .N{font-weight:900;font-stretch:62%;line-height:.8;font-size:clamp(150px,52vw,260px);margin:0;font-variant-numeric:tabular-nums}
-#wr .s{font-size:17px;line-height:1.35;margin:14px 0 0;opacity:.92;max-width:30ch}
+#wr .N{font-weight:900;font-stretch:62%;line-height:.8;font-size:clamp(150px,52vw,260px);margin:0 0 6px -4px;font-variant-numeric:tabular-nums;color:var(--ac);letter-spacing:-.03em}
+#wr .H em{font-style:normal;color:var(--ac)}
+#wr .s{font-size:16px;font-weight:400;font-stretch:105%;line-height:1.4;margin:18px 0 0;opacity:.8;max-width:30ch}#wr .s b{font-weight:700;opacity:1}
 #wr .in{opacity:0;transform:translate3d(0,26px,0);transition:opacity .7s ease,transform .9s var(--calm)}
 #wr .sl.on .in{opacity:1;transform:none}
 #wr .sl.on .d1{transition-delay:.15s}#wr .sl.on .d2{transition-delay:.4s}#wr .sl.on .d3{transition-delay:.7s}#wr .sl.on .d4{transition-delay:1s}#wr .sl.on .d5{transition-delay:1.3s}
 #wr .thumbs{display:flex;gap:8px;margin-top:26px;flex-wrap:wrap}
 #wr .thumbs img{width:54px;height:68px;object-fit:cover;border-radius:10px;opacity:0;transform:translateY(30px) rotate(var(--r));transition:opacity .5s ease,transform .8s cubic-bezier(.22,1.4,.36,1);transition-delay:calc(.6s + var(--i)*90ms)}
 #wr .sl.on .thumbs img{opacity:1;transform:rotate(var(--r))}
-#wr .ring{width:190px;height:190px;margin:26px 0 0}#wr .ring circle{fill:none;stroke-width:16}#wr .ring .t{stroke:#ffffff33}#wr .ring .v{stroke:#fff;stroke-linecap:round;stroke-dasharray:var(--L);stroke-dashoffset:var(--L);transition:stroke-dashoffset 1.6s var(--calm) .5s;transform:rotate(-90deg);transform-origin:50% 50%}
+#wr .ring{width:190px;height:190px;margin:26px 0 0}#wr .ring circle{fill:none;stroke-width:16}#wr .ring .t{stroke:color-mix(in srgb,currentColor 22%,transparent)}#wr .ring .v{stroke:var(--ac);stroke-linecap:round;stroke-dasharray:var(--L);stroke-dashoffset:var(--L);transition:stroke-dashoffset 1.6s var(--calm) .5s;transform:rotate(-90deg);transform-origin:50% 50%}
 #wr .sl.on .ring .v{stroke-dashoffset:var(--O)}
-#wr .ring text{fill:#fff;font:900 46px Archivo;font-stretch:62%;text-anchor:middle;dominant-baseline:central}
+#wr .ring text{fill:currentColor;font:900 46px Archivo;font-stretch:62%;text-anchor:middle;dominant-baseline:central}
 #wr .rows{margin-top:26px;display:grid;gap:12px}
 #wr .row{display:grid;grid-template-columns:auto 1fr auto;gap:12px;align-items:center;font-size:16px}
-#wr .row .bar{height:12px;border-radius:6px;background:#ffffff2e;overflow:hidden}#wr .row .bar b{display:block;height:100%;width:0;background:#fff;border-radius:6px;transition:width 1.2s var(--calm);transition-delay:calc(.5s + var(--i)*.15s)}
+#wr .row .bar{height:12px;border-radius:6px;background:color-mix(in srgb,currentColor 18%,transparent);overflow:hidden}#wr .row .bar b{display:block;height:100%;width:0;background:var(--ac);border-radius:6px;transition:width 1.2s var(--calm);transition-delay:calc(.5s + var(--i)*.15s)}
 #wr .sl.on .row .bar b{width:var(--w)}
 #wr .row .n{font-weight:700;font-variant-numeric:tabular-nums}
-#wr .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:24px}#wr .chips span{padding:9px 14px;border-radius:99px;background:#ffffff26;font-size:15px;opacity:0;transform:scale(.6);transition:opacity .4s,transform .6s cubic-bezier(.22,1.5,.36,1);transition-delay:calc(.5s + var(--i)*110ms)}
+#wr .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:24px}#wr .chips span{padding:9px 14px;border-radius:99px;background:color-mix(in srgb,currentColor 16%,transparent);font-size:15px;font-weight:600;opacity:0;transform:scale(.6);transition:opacity .4s,transform .6s cubic-bezier(.22,1.5,.36,1);transition-delay:calc(.5s + var(--i)*110ms)}
 #wr .sl.on .chips span{opacity:1;transform:none}
 #wr .scs{margin-top:28px;display:grid;gap:18px}#wr .scr{display:grid;grid-template-columns:64px 1fr 64px;gap:10px;align-items:center;font-size:14px}#wr .scr .r{text-align:right}
-#wr .scr .tr{position:relative;height:2px;background:#ffffff59}#wr .scr .tr i{position:absolute;top:50%;left:0;width:22px;height:22px;margin:-11px 0 0 -11px;border-radius:50%;background:#fff;transition:left 1.4s var(--calm);transition-delay:calc(.6s + var(--i)*.2s)}
+#wr .scr .tr{position:relative;height:2px;background:color-mix(in srgb,currentColor 35%,transparent)}#wr .scr .tr i{position:absolute;top:50%;left:0;width:22px;height:22px;margin:-11px 0 0 -11px;border-radius:50%;background:var(--ac);transition:left 1.4s var(--calm);transition-delay:calc(.6s + var(--i)*.2s)}
 #wr .sl.on .scr .tr i{left:var(--x)}
 #wr .bg{position:absolute;inset:0;z-index:-1}#wr .bg img{width:100%;height:100%;object-fit:cover;transform:scale(1.12);transition:transform 6s linear}#wr .sl.on .bg img{transform:scale(1)}
 #wr .bg:after{content:"";position:absolute;inset:0;background:linear-gradient(#0008,#0000 40%,#000a)}
@@ -111,16 +115,21 @@ const gridEl=$("grid");if(gridEl&&!document.querySelector(".xtra")){const r=E("d
 /* ================= RYST FOR EN VIN ================= */
 const rnd=E("div","xov",`<div><div class="rc"><img alt=""></div><div class="rl"><small>Ryster reolen…</small><b>&nbsp;</b></div></div><div class="hint">Tryk for at lukke</div>`);rnd.id="rnd";document.body.appendChild(rnd);
 let rolling=false;
+const dec=src=>new Promise(r=>{const i=new Image();i.src=src;(i.decode?i.decode():Promise.reject()).then(()=>r(i),()=>{i.complete?r(i):(i.onload=i.onerror=()=>r(i))})});
 async function roll(){
  if(rolling||APP.cur)return;const all=real().filter(w=>pic(w));if(!all.length)return;
  rolling=true;const pool=all.filter(w=>(Number(w.stock)||0)>0);const cand=pool.length?pool:all;
  const pick=cand[Math.floor(Math.random()*cand.length)];
  const im=rnd.querySelector("img"),rc=rnd.querySelector(".rc"),lb=rnd.querySelector(".rl b"),sm=rnd.querySelector(".rl small");
- sm.textContent="Ryster reolen…";lb.innerHTML="&nbsp;";all.forEach(w=>{const i=new Image();i.src=pic(w)});
- rnd.classList.add("on");let t=55,k=Math.floor(Math.random()*all.length);
+ sm.textContent="Ryster reolen…";lb.innerHTML="&nbsp;";rnd.classList.remove("out");
+ const ready=Promise.race([Promise.all(all.map(w=>dec(pic(w)))),sleep(1800)]);
+ rnd.classList.add("on");await ready;let t=55,k=Math.floor(Math.random()*all.length);
  while(t<420){k=(k+1)%all.length;const w=all[k];im.src=pic(w);lb.textContent=w.name;rc.classList.remove("tick");void rc.offsetWidth;rc.classList.add("tick");await sleep(t);t*=1.17}
  im.src=pic(pick);lb.textContent=pick.name;sm.textContent="I aften drikker I";rc.classList.remove("tick");void rc.offsetWidth;rc.classList.add("tick");
- await sleep(1500);rnd.classList.remove("on");await sleep(350);rolling=false;location.hash="#vin-"+pick.id}
+ await Promise.all([sleep(1500),dec(pic(pick))]);
+ /* vinen åbner under overlayet, mens kortet løfter sig og overlayet toner ud */
+ location.hash="#vin-"+pick.id;await new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)));
+ rnd.classList.add("out");rnd.classList.remove("on");await sleep(600);rnd.classList.remove("out");rolling=false}
 rnd.onclick=()=>{if(!rolling)rnd.classList.remove("on")};
 let motionOn=false,lastShake=0,lastA=null;
 function onMotion(e){const a=e.accelerationIncludingGravity;if(!a)return;if(lastA){const d=Math.abs(a.x-lastA.x)+Math.abs(a.y-lastA.y)+Math.abs(a.z-lastA.z);const now=Date.now();if(d>34&&now-lastShake>2500&&!document.querySelector(".xov.on")&&!document.querySelector(".sheet.on")){lastShake=now;roll()}}lastA={x:a.x,y:a.y,z:a.z}}
@@ -155,24 +164,24 @@ function slides(){
  const [pn,pt]=persona(av),pct=L.length?Math.round(tried.length/L.length*100):0,R=80,Lc=2*Math.PI*R;
  const bars=(arr,max)=>arr.slice(0,5).map(([n,c],i)=>`<div class="row"><span>${esc(n)}</span><span class="bar"><b style="--w:${Math.round(c/max*100)}%;--i:${i}"></b></span><span class="n">${c}</span></div>`).join("");
  const S=[];
- S.push({bg:"#2b6a45",h:`<p class="k in d1">Jeres vinår</p><h2 class="H in d2">${YEAR}<br>er pakket ind</h2><p class="s in d3">Tryk for at se, hvad I har drukket, samlet og elsket i år.</p><img class="in d4" src="img/logo.png" alt="" style="width:62%;margin-top:34px">`});
- S.push({bg:"#ff2d1a",h:`<p class="k in d1">I har samlet</p><p class="N in d2" data-n="${L.length}">0</p><h2 class="H in d3" style="font-size:clamp(40px,12vw,70px)">${L.length===1?"vin":"forskellige vine"}</h2><div class="thumbs">${L.slice(0,10).map((w,i)=>pic(w)?`<img src="${pic(w)}" style="--i:${i};--r:${(i%2?3:-3)+(i%3)}deg" alt="">`:"").join("")}</div>`});
- S.push({bg:"#1b1b1b",h:`<p class="k in d1">Og I har smagt</p><h2 class="H in d2">${tried.length} af dem</h2><svg class="ring in d3" viewBox="0 0 190 190" style="--L:${Lc};--O:${Lc*(1-pct/100)}"><circle class="t" cx="95" cy="95" r="${R}"/><circle class="v" cx="95" cy="95" r="${R}"/><text x="95" y="95">${pct}%</text></svg><p class="s in d4">${bottles} ${bottles===1?"flaske står":"flasker står"} stadig og venter på jer.</p>`});
- if(countries.length)S.push({bg:"#2b6a45",h:`<p class="k in d1">I har rejst til</p><h2 class="H in d2">${esc(countries[0][0])}</h2><p class="s in d3">… og ${countries.length>1?`${countries.length-1} ${countries.length===2?"andet land":"andre lande"}`:"kun der – trofaste typer"}.</p><div class="rows in d4">${bars(countries,countries[0][1])}</div>`});
- if(types.length)S.push({bg:"#e8a317",h:`<p class="k in d1" style="color:#111">Jeres farve i år</p><h2 class="H in d2" style="color:#111">${esc(types[0][0])}</h2><div class="rows in d3" style="color:#111">${bars(types,types[0][1]).replace(/#fff/g,"#111")}</div>`});
- if(grapes.length)S.push({bg:"#1f4fd1",h:`<p class="k in d1">Jeres druer</p><h2 class="H in d2">${grapes.length} forskellige</h2><p class="s in d3">Mest af alt: ${esc(grapes[0][0])}.</p><div class="chips">${grapes.slice(0,14).map(([g],i)=>`<span style="--i:${i}">${esc(g)}</span>`).join("")}</div>`});
- if(sc.length)S.push({bg:"#3a1a3f",h:`<p class="k in d1">Jeres smagspersonlighed</p><h2 class="H in d2" style="font-size:clamp(46px,14vw,86px)">${esc(pn)}</h2><p class="s in d3">${esc(pt)}</p><div class="scs in d4">${SCALES.map(([k,a,b],i)=>`<div class="scr"><span>${a}</span><span class="tr"><i style="--x:${((av[k]||1)-1)/6*100}%;--i:${i}"></i></span><span class="r">${b}</span></div>`).join("")}</div>`});
- if(best)S.push({bg:"#000",img:pic(best),h:`<p class="k in d1">Årets vin</p><h2 class="H in d2" style="color:#ff2d1a">${esc(best.name)}</h2><p class="s in d3">${esc(best.producer||"")}</p><div class="stars in d4">${"★".repeat(best.rating||0)}<span style="opacity:.3">${"★".repeat(5-(best.rating||0))}</span></div>`});
- if(priced.length)S.push({bg:"#ff2d1a",h:`<p class="k in d1">Jeres reol er værd</p><p class="N in d2" style="font-size:clamp(100px,34vw,190px)" data-n="${value}" data-kr="1">0</p><p class="s in d3">En flaske koster i snit ${avg} kr.${dear?` Den dyreste er ${esc(dear.name)} til ${kr(dear.price)}.`:""}</p>`});
- if(shops.length)S.push({bg:"#2b6a45",h:`<p class="k in d1">Jeres stamsted</p><h2 class="H in d2">${esc(shops[0][0])}</h2><p class="s in d3">${shops[0][1]} af jeres vine kom herfra.${shops.length>1?` Men I har også været forbi ${shops.slice(1).map(s=>esc(s[0])).join(" og ")}.`:""}</p>`});
+ S.push({bg:"#ff1f1f",fg:"#fff",ac:"#ffe500",h:`<p class="k in d1">Jeres vinår</p><h2 class="H in d2"><em>${YEAR}</em><br>er pakket ind</h2><p class="s in d3">Tryk for at se, hvad I har drukket, samlet og elsket i år.</p><img class="in d4" src="img/logo.png" alt="" style="width:62%;margin-top:34px">`});
+ S.push({bg:"#ffe500",fg:"#111",ac:"#ff1f1f",h:`<p class="k in d1">I har samlet</p><p class="N in d2" data-n="${L.length}">0</p><h2 class="H in d3" style="font-size:clamp(40px,12vw,70px)">${L.length===1?"vin":"forskellige vine"}</h2><div class="thumbs">${L.slice(0,10).map((w,i)=>pic(w)?`<img src="${pic(w)}" style="--i:${i};--r:${(i%2?3:-3)+(i%3)}deg" alt="">`:"").join("")}</div>`});
+ S.push({bg:"#0d0d0d",fg:"#fff",ac:"#c6ff00",h:`<p class="k in d1">Og I har smagt</p><h2 class="H in d2">${tried.length} af dem</h2><svg class="ring in d3" viewBox="0 0 190 190" style="--L:${Lc};--O:${Lc*(1-pct/100)}"><circle class="t" cx="95" cy="95" r="${R}"/><circle class="v" cx="95" cy="95" r="${R}"/><text x="95" y="95">${pct}%</text></svg><p class="s in d4">${bottles} ${bottles===1?"flaske står":"flasker står"} stadig og venter på jer.</p>`});
+ if(countries.length)S.push({bg:"#ff5a00",fg:"#111",ac:"#fff",h:`<p class="k in d1">I har rejst til</p><h2 class="H in d2">${esc(countries[0][0])}</h2><p class="s in d3">… og ${countries.length>1?`${countries.length-1} ${countries.length===2?"andet land":"andre lande"}`:"kun der – trofaste typer"}.</p><div class="rows in d4">${bars(countries,countries[0][1])}</div>`});
+ if(types.length)S.push({bg:"#ff4fb8",fg:"#111",ac:"#6b1cff",h:`<p class="k in d1">Jeres farve i år</p><h2 class="H in d2">${esc(types[0][0])}</h2><div class="rows in d3">${bars(types,types[0][1])}</div>`});
+ if(grapes.length)S.push({bg:"#1d2bff",fg:"#fff",ac:"#ffe500",h:`<p class="k in d1">Jeres druer</p><h2 class="H in d2"><em>${grapes.length}</em> forskellige</h2><p class="s in d3">Mest af alt: <b>${esc(grapes[0][0])}</b>.</p><div class="chips">${grapes.slice(0,14).map(([g],i)=>`<span style="--i:${i}">${esc(g)}</span>`).join("")}</div>`});
+ if(sc.length)S.push({bg:"#6b1cff",fg:"#fff",ac:"#ff4fb8",h:`<p class="k in d1">Jeres smagspersonlighed</p><h2 class="H in d2" style="font-size:clamp(46px,14vw,86px)">${esc(pn)}</h2><p class="s in d3">${esc(pt)}</p><div class="scs in d4">${SCALES.map(([k,a,b],i)=>`<div class="scr"><span>${a}</span><span class="tr"><i style="--x:${((av[k]||1)-1)/6*100}%;--i:${i}"></i></span><span class="r">${b}</span></div>`).join("")}</div>`});
+ if(best)S.push({bg:"#000",fg:"#fff",ac:"#ff1f1f",img:pic(best),h:`<p class="k in d1">Årets vin</p><h2 class="H in d2" style="color:var(--ac)">${esc(best.name)}</h2><p class="s in d3">${esc(best.producer||"")}</p><div class="stars in d4">${"★".repeat(best.rating||0)}<span style="opacity:.3">${"★".repeat(5-(best.rating||0))}</span></div>`});
+ if(priced.length)S.push({bg:"#c6ff00",fg:"#111",ac:"#111",h:`<p class="k in d1">Jeres reol er værd</p><p class="N in d2" style="font-size:clamp(100px,34vw,190px)" data-n="${value}" data-kr="1">0</p><p class="s in d3">En flaske koster i snit ${avg} kr.${dear?` Den dyreste er ${esc(dear.name)} til ${kr(dear.price)}.`:""}</p>`});
+ if(shops.length)S.push({bg:"#2b6a45",fg:"#fff",ac:"#ffe500",h:`<p class="k in d1">Jeres stamsted</p><h2 class="H in d2">${esc(shops[0][0])}</h2><p class="s in d3">${shops[0][1]} af jeres vine kom herfra.${shops.length>1?` Men I har også været forbi ${shops.slice(1).map(s=>esc(s[0])).join(" og ")}.`:""}</p>`});
  const sum={best,pct,n:L.length,country:countries[0]&&countries[0][0],grape:grapes[0]&&grapes[0][0],type:types[0]&&types[0][0],pn};
- S.push({bg:"#111",sum,h:`<p class="k in d1">Jeres ${YEAR} i vin</p><div class="sum in d2">${best?`<div class="hd"><img src="${pic(best)}" alt=""><div><small>Årets vin</small><b>${esc(best.name)}</b></div></div>`:""}<div><small>Vine</small><b>${L.length}</b></div><div><small>Smagt</small><b>${pct}%</b></div>${sum.country?`<div><small>Top land</small><b>${esc(sum.country)}</b></div>`:""}${sum.grape?`<div><small>Top drue</small><b>${esc(sum.grape)}</b></div>`:""}<div style="grid-column:1/-1"><small>Personlighed</small><b>${esc(pn)}</b></div></div><button class="wbtn in d3" id="wrShare">Del jeres Wrapped</button>`});
+ S.push({bg:"#111",fg:"#fff",ac:"#ff4fb8",sum,h:`<p class="k in d1">Jeres ${YEAR} i vin</p><div class="sum in d2">${best?`<div class="hd"><img src="${pic(best)}" alt=""><div><small>Årets vin</small><b>${esc(best.name)}</b></div></div>`:""}<div><small>Vine</small><b>${L.length}</b></div><div><small>Smagt</small><b>${pct}%</b></div>${sum.country?`<div><small>Top land</small><b>${esc(sum.country)}</b></div>`:""}${sum.grape?`<div><small>Top drue</small><b>${esc(sum.grape)}</b></div>`:""}<div style="grid-column:1/-1"><small>Personlighed</small><b>${esc(pn)}</b></div></div><button class="wbtn in d3" id="wrShare">Del jeres Wrapped</button>`});
  return S}
 let wi=0,wS=[],wT=null,wStart=0,wPaused=0,wDur=6000;
 function wShow(i){
  wi=Math.max(0,Math.min(wS.length-1,i));
  wr.querySelectorAll(".sl").forEach((s,k)=>s.classList.toggle("on",k===wi));
- wr.style.background=wS[wi].bg;
+ const sd=wS[wi];wr.style.backgroundColor=sd.bg;wr.style.color=sd.fg||"#fff";wr.style.setProperty("--ac",sd.ac||"#fff");paintEdge(sd.bg);
  wr.querySelectorAll(".bars i b").forEach((b,k)=>{b.style.transition="none";b.style.width=k<wi?"100%":"0%"});
  const cur=wr.querySelectorAll(".bars i b")[wi];void cur.offsetWidth;
  const last=wi===wS.length-1;
@@ -184,7 +193,9 @@ function wOpen(){
  wr.classList.add("on");wShow(0);
  wr.querySelector(".wx").onclick=e=>{e.stopPropagation();wClose()};
  const sb=$("wrShare");if(sb)sb.onclick=e=>{e.stopPropagation();wShare(wS[wS.length-1].sum)}}
-function wClose(){clearTimeout(wT);wr.classList.remove("on")}
+function wClose(){clearTimeout(wT);wr.classList.remove("on");paintEdge(null)}
+const tm=document.querySelector('meta[name="theme-color"]'),tm0=tm&&tm.content;
+function paintEdge(c){document.documentElement.style.backgroundColor=c||"";if(tm)tm.content=c||tm0}
 let pd=0,px=0;
 wr.addEventListener("pointerdown",e=>{if(e.target.closest("button"))return;pd=Date.now();px=e.clientX;wPaused=Date.now()-wStart;clearTimeout(wT);const b=wr.querySelectorAll(".bars i b")[wi];if(b){const w=getComputedStyle(b).width;b.style.transition="none";b.style.width=w}});
 wr.addEventListener("pointerup",e=>{if(e.target.closest("button")||!pd)return;const held=Date.now()-pd;pd=0;
