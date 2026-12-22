@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#2b6a45">
 <title>I nostri vini</title>
-<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="I nostri vini"><meta name="theme-color" content="#2b6a45"><link rel="apple-touch-icon" href="img/icon-180.png"><link rel="icon" href="img/icon-180.png"><link rel="manifest" href="manifest.json"><script src="shim.js?v=1797941688"></script>
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="I nostri vini"><meta name="theme-color" content="#2b6a45"><link rel="apple-touch-icon" href="img/icon-180.png"><link rel="icon" href="img/icon-180.png"><link rel="manifest" href="manifest.json"><script src="shim.js?v=1797942074"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap" rel="stylesheet">
 <style>
@@ -35,8 +35,8 @@ button{cursor:pointer;background:none;border:0;padding:0}
 .dr{display:flex;gap:8px;pointer-events:none}
 #shBd{position:fixed;inset:0;z-index:60;background:#0006;opacity:0;pointer-events:none;transition:opacity .45s var(--calm)}
 #shBd.on{opacity:1;pointer-events:auto}
-#shSheet{position:fixed;left:10px;right:10px;bottom:calc(var(--sb) + 10px);z-index:61;max-width:440px;margin:auto;border-radius:32px;padding:6px 14px 14px;transform:translate3d(0,calc(100% + 40px),0);transition:transform .6s cubic-bezier(.22,1,.36,1);touch-action:none;will-change:transform}
-#shSheet.on{transform:none}
+#shSheet{position:fixed;left:10px;right:10px;bottom:calc(var(--sb) + 10px);z-index:61;max-width:440px;margin:auto;border-radius:32px;padding:6px 14px 14px;transform:translate3d(0,calc(100% + 200px),0);visibility:hidden;transition:transform .6s cubic-bezier(.22,1,.36,1),visibility 0s linear .6s;touch-action:none;will-change:transform}
+#shSheet.on{transform:none;visibility:visible;transition:transform .6s cubic-bezier(.22,1,.36,1),visibility 0s}
 #shSheet .grip{width:36px;height:5px;border-radius:3px;background:#0000002e;margin:4px auto 12px}
 .shp{position:relative;width:62%;margin:0 auto 14px;aspect-ratio:4/5;border-radius:18px;overflow:hidden;background:#2b6a45;box-shadow:0 14px 30px #0000003d;transform:scale(.94) rotate(-1.5deg);opacity:0;transition:transform .7s cubic-bezier(.22,1,.36,1) .08s,opacity .5s ease .08s}
 #shSheet.on .shp{transform:rotate(-1.5deg);opacity:1}
@@ -227,8 +227,8 @@ h4{font-weight:600;font-stretch:68%;text-transform:uppercase;font-size:15px;colo
 <style>
 .bd{position:fixed;inset:0;z-index:40;background:#0007;opacity:0;pointer-events:none;transition:opacity .5s var(--calm)}
 .bd.on{opacity:1;pointer-events:auto}
-.sheet{position:fixed;left:0;right:0;bottom:0;z-index:41;max-width:640px;margin:auto;background:var(--sheet);color:var(--ink);border-radius:26px 26px 0 0;transform:translateY(105%);transition:transform var(--spd,.6s) var(--sp,var(--ios));max-height:calc(100dvh - var(--st) - 14px);display:flex;flex-direction:column}
-.sheet.on{transform:none}
+.sheet{position:fixed;left:0;right:0;bottom:0;z-index:41;max-width:640px;margin:auto;background:var(--sheet);color:var(--ink);border-radius:26px 26px 0 0;transform:translateY(calc(105% + 160px));visibility:hidden;transition:transform var(--spd,.6s) var(--sp,var(--ios)),visibility 0s linear var(--spd,.6s);max-height:calc(100dvh - var(--st) - 14px);display:flex;flex-direction:column}
+.sheet.on{transform:none;visibility:visible;transition:transform var(--spd,.6s) var(--sp,var(--ios)),visibility 0s}
 .grab{width:38px;height:5px;border-radius:3px;background:var(--fill2);margin:8px auto 0;flex:none}
 .sh{display:flex;align-items:center;justify-content:space-between;padding:4px 8px 6px;flex:none}
 .sh strong{font-weight:600;font-stretch:68%;text-transform:uppercase;font-size:20px}
@@ -778,7 +778,7 @@ setTimeout(()=>document.body.classList.remove("intro"),7000);db.collection("wine
 window.APP={get wines(){return wines},get cur(){return cur},img,esc,kr,SCALES,$,openEdit};
 }
 </script>
-<script src="extras.js?v=1797941688"></script>
+<script src="extras.js?v=1797942074"></script>
 <script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
 </body>
 </html>
