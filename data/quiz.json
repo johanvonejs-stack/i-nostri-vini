@@ -1,0 +1,72 @@
+{
+ "wmxyib4vwaa51": [
+  {"q":"Sancho Panza er opkaldt efter en romanfigur. Hvem var han?","a":["Don Quijotes væbner","En italiensk sanger","Vinbondens bedstefar","En spansk fodboldspiller"],"c":0,"fact":"Sancho Panza er væbneren i Cervantes' Don Quijote – og rider rundt på et æsel, ligesom på etiketten."},
+  {"q":"Hvad rider den lille figur på etiketten på?","a":["En hest","Et æsel","En cykel","En vespa"],"c":1,"fact":"Det er Sancho Panza på sit æsel."},
+  {"q":"Hvor mange dage ligger druerne på skallerne?","a":["2 dage","12 dage","60 dage","1 år"],"c":2,"fact":"Ca. 60 dage – det er derfor, den er orange og har lidt tannin."},
+  {"q":"Hvilken drue er Sancho Panza lavet af?","a":["Chardonnay","Fiano","Pinot Grigio","Vermentino"],"c":1,"fact":"100 % Fiano – Il Tufiello laver kun vin af én drue."},
+  {"q":"Hvor højt ligger vinmarkerne cirka?","a":["50 m","200 m","700–800 m","2.000 m"],"c":2,"fact":"700–800 meter oppe i Alta Irpinia – bjerg-vin fra Campania."},
+  {"q":"Hvad dyrkede familien, før de begyndte at lave vin?","a":["Oliven","Citroner","Korn","Tomater"],"c":2,"fact":"Il Tufiello var en gammel kornbedrift – og økologisk helt tilbage fra 1990."},
+  {"q":"Hvilken farve kalder man en hvidvin, der har ligget længe på skallerne?","a":["Rosé","Orangevin","Grønvin","Gulvin"],"c":1,"fact":"Orangevin – hvide druer lavet som rødvin, med skallerne i."},
+  {"q":"Hvor meget svovl er der tilsat?","a":["Ingen","Lidt","Meget","Kun i weekenden"],"c":0,"fact":"Ingen tilsat svovl – derfor smager den så levende."}
+ ],
+ "bertobianco": [
+  {"q":"Hvilken by står der på etiketten under 'Vermouth di …'?","a":["Milano","Roma","Torino","Napoli"],"c":2,"fact":"Vermouth di Torino – Torino er vermouthens hovedstad."},
+  {"q":"Hvilken urt har givet vermouth sit navn?","a":["Basilikum","Malurt","Rosmarin","Mynte"],"c":1,"fact":"Vermouth kommer af det tyske 'Wermut' – malurt."},
+  {"q":"Hvor gammel er opskriften cirka?","a":["Fra 1930'erne","Fra 1700-tallet","Fra 2019","Fra romertiden"],"c":0,"fact":"Bèrto bygger på en opskrift fra 1930'erne."},
+  {"q":"Hvilken hvid drue er basisvinen lavet af?","a":["Cortese","Riesling","Sauvignon Blanc","Muscadet"],"c":0,"fact":"Cortese – den samme drue som i Gavi."},
+  {"q":"Hvad er bundet om flaskehalsen?","a":["Et silkebånd","En snor","En lille klokke","En kork-kæde"],"c":1,"fact":"En rustik snor – lidt som på et gammelt apotekerglas."},
+  {"q":"Hvor stærk er Bèrto Bianco?","a":["8 %","12 %","18 %","40 %"],"c":2,"fact":"18 % – vermouth er en vin, der er forstærket med alkohol."},
+  {"q":"Hvordan drikker italienerne den typisk som aperitivo?","a":["Med mælk","På is med citronskal","Varm med kanel","Med cola"],"c":1,"fact":"På is med en skive citron eller appelsinskal."},
+  {"q":"Hvilken af disse er IKKE en af urterne i den?","a":["Kanel","Salvie","Ingefær","Hvidløg"],"c":3,"fact":"Ingen hvidløg! Men kanel, salvie, ingefær, muskatnød, citronmelisse og gurkemeje."}
+ ],
+ "vegamedien": [
+  {"q":"Hvilket land kommer cava fra?","a":["Italien","Frankrig","Spanien","Portugal"],"c":2,"fact":"Cava er Spaniens mousserende vin."},
+  {"q":"Hvad betyder 'Brut' på etiketten?","a":["Meget sød","Tør","Rosé","Ekstra stærk"],"c":1,"fact":"Brut betyder tør – næsten ingen sukker."},
+  {"q":"Hvor laves boblerne i en cava?","a":["De pumpes i bagefter","Anden gæring på flasken","I et egetræsfad","I en sodavandsmaskine"],"c":1,"fact":"Traditionel metode: anden gæring på selve flasken – præcis som champagne."},
+  {"q":"Hvilken by står der nederst på etiketten?","a":["Barcelona","Requena","Sevilla","Bilbao"],"c":1,"fact":"Requena på højsletten vest for Valencia."},
+  {"q":"Hvilken drue fylder mest i Vega Medién?","a":["Macabeo","Tempranillo","Chardonnay","Albariño"],"c":0,"fact":"Ca. 75 % Macabeo og 25 % Chardonnay."},
+  {"q":"Hvilken vinhandel står på flaskens bund-etiket?","a":["Vintro","Mahlers Vinhandel","Isola","Vinmonopolet"],"c":1,"fact":"Den er lavet til Mahlers Vinhandel."},
+  {"q":"Hvilken temperatur er bedst at servere den ved?","a":["0–2 °C","6–8 °C","14–16 °C","Stuetemperatur"],"c":1,"fact":"6–8 °C – godt kold, men ikke iskold."},
+  {"q":"Hvad står der i det orange segl?","a":["Organic Agriculture","Gran Reserva","Made in Italy","Best before"],"c":0,"fact":"Organic Agriculture / Ecológico – den er økologisk."}
+ ],
+ "wmxxm8w61olm6": [
+  {"q":"Hvad står der under 'gino' på etiketten?","a":["come baciare il vento","la dolce vita","vino della casa","amore mio"],"c":0,"fact":"'Come baciare il vento' – som at kysse vinden."},
+  {"q":"Hvad betyder 'come baciare il vento'?","a":["Som en sommerregn","Som at kysse vinden","Kom og dans","Vinden blæser"],"c":1,"fact":"Som at kysse vinden – en let og luftig rødvin."},
+  {"q":"Hvad står 'F.lli' for i F.lli Omedè?","a":["Fratelli – brødre","Famiglia – familie","Felice – glad","Firenze"],"c":0,"fact":"Fratelli = brødre. Gabriele og Emilio Omedè."},
+  {"q":"Hvilken drue er Gino lavet af?","a":["Barbera","Nebbiolo","Grignolino","Dolcetto"],"c":2,"fact":"100 % Grignolino – en lidt glemt drue fra Piemonte."},
+  {"q":"Grignolino har navn efter et dialektord for …","a":["Druekerner","Bjerge","Bedstemødre","Grinende mænd"],"c":0,"fact":"'Grignole' betyder kerner på Asti-dialekt – druen har mange af dem."},
+  {"q":"Hvilken region kommer Gino fra?","a":["Toscana","Piemonte","Sicilien","Veneto"],"c":1,"fact":"Piemonte – Monferrato-bakkerne."},
+  {"q":"Hvor er vinen købt?","a":["Isola på Østerbro","Netto","Vintro","Lufthavnen"],"c":0,"fact":"Isola – italiensk vinbar og butik på Østerbro."},
+  {"q":"Hvilken årgang er jeres flaske?","a":["2021","2022","2023","2024"],"c":3,"fact":"2024 – drik den frisk og gerne let kølet."}
+ ],
+ "balmevdf": [
+  {"q":"Hvad hedder vinbonden bag flasken?","a":["Élodie Balme","Marie Curie","Brigitte Bardot","Coco Chanel"],"c":0,"fact":"Élodie Balme fra den sydlige Rhône."},
+  {"q":"Hvilken drue er IKKE i blandingen?","a":["Grenache","Carignan","Merlot","Pinot Noir"],"c":3,"fact":"Grenache, Carignan og Merlot – ingen Pinot."},
+  {"q":"'Vin de France' betyder, at vinen …","a":["Er den bedste i Frankrig","Ikke følger en bestemt appellations regler","Kun sælges i Frankrig","Er lavet af præsidenten"],"c":1,"fact":"Vin de France er den frieste kategori – vinbonden må blande, som hun vil."},
+  {"q":"Hvad er gæret i?","a":["Nye egetræsfade","Stål- og cementtanke","Amforaer","Plastikdunke"],"c":1,"fact":"Stål- og cementtanke – det holder frugten frisk."},
+  {"q":"Hvilken flod ligger området ved?","a":["Seinen","Rhône","Loire","Donau"],"c":1,"fact":"Rhône – Élodie bor i Rasteau/Roaix."},
+  {"q":"Hvilke frugter smager den mest af?","a":["Ananas og kokos","Lyse røde bær og jordbær","Citron og lime","Blommer og svesker"],"c":1,"fact":"Lyse røde bær og jordbær – en nem hverdagsvin."},
+  {"q":"Hvad koster den hos Vintro?","a":["79 kr","135 kr","249 kr","399 kr"],"c":1,"fact":"135 kr."},
+  {"q":"Hvordan er vinen lavet?","a":["Spontangæret og ufiltreret","Med tilsat sukker","Med kulsyre","Frosset"],"c":0,"fact":"Spontangæring, ingen filtrering eller klaring og kun lidt svovl."}
+ ],
+ "copines23": [
+  {"q":"'Les Copines Aussi' betyder …","a":["Veninderne også","Kobberkanderne","Kopi af kopien","Kun for kokke"],"c":0,"fact":"Veninderne også – søster til 'Les Copains d'abord' (vennerne først)."},
+  {"q":"Hvor mange damer danser på etiketten?","a":["3","4","5","7"],"c":2,"fact":"Fem glade damer i farverige kjoler."},
+  {"q":"Næsten halvdelen af denne rødvin er en HVID drue. Hvilken?","a":["Chenin Blanc","Chardonnay","Riesling","Muscat"],"c":0,"fact":"45 % Chenin Blanc – derfor er den så frisk og let."},
+  {"q":"Hvor lav er alkoholen?","a":["7 %","10 %","13,5 %","15 %"],"c":1,"fact":"Kun 10 % – perfekt til en frokost."},
+  {"q":"Hvilken region kommer den fra?","a":["Bourgogne","Loire (Anjou)","Bordeaux","Alsace"],"c":1,"fact":"Anjou i Loire-dalen."},
+  {"q":"Hvor gamle er vinstokkene?","a":["5 år","15 år","50 år","150 år"],"c":2,"fact":"Ca. 50 år gamle stokke."},
+  {"q":"Hvordan serveres den bedst?","a":["Varm","Let kølet","Med is og sodavand","Kogt"],"c":1,"fact":"Let kølet – det er en 'chillable red'."},
+  {"q":"Hvad står 'Les Sablonnettes' for?","a":["Vinhuset","En by","En ost","En dans"],"c":0,"fact":"Domaine des Sablonnettes – familien Ménard i Rablay-sur-Layon."}
+ ],
+ "menard23": [
+  {"q":"Hvad er tegnet på etiketten?","a":["Et overskæg","En hat","En cykel","En kat"],"c":0,"fact":"Et stort rødt overskæg – bedstefar Auguste Ménards."},
+  {"q":"Hvem er vinen opkaldt efter?","a":["Bedstefar Auguste Ménard","En fodboldspiller","Vinbondens hund","Byens borgmester"],"c":0,"fact":"Auguste Ménard – familiens første vinbonde."},
+  {"q":"Hvilken fransk kage beskriver, hvordan druerne lægges i tanken?","a":["Croissant","Mille-feuille","Macaron","Éclair"],"c":1,"fact":"Mille-feuille – druerne lægges i lag sort for sort."},
+  {"q":"Hvordan er druerne lagt i tanken?","a":["Som hele klaser","Moset","Tørret","Frosne"],"c":0,"fact":"Hele klaser – det giver en saftig, frisk vin."},
+  {"q":"Hvad står der på etiketten om vinens udseende?","a":["Klar og ren","Uklar og let perlende","Sort som blæk","Grøn"],"c":1,"fact":"'Vin trouble et gazeux' – uklar og let perlende. Det er meningen."},
+  {"q":"Hvor meget svovl er der tilsat?","a":["Ingen","Masser","Halvdelen af flasken","Det står hemmeligt"],"c":0,"fact":"Ingen tilsat svovl."},
+  {"q":"Hvilken drue er IKKE i Ménard?","a":["Gamay","Groslot","Cabernet Sauvignon","Syrah"],"c":3,"fact":"Gamay, Groslot, Cabernet Sauvignon og lidt Chenin – ingen Syrah."},
+  {"q":"Hvad er den god til?","a":["Pizza og pasta med tomat","Is","Morgenmad","Sushi med wasabi"],"c":0,"fact":"Pizza, pasta med tomat og hvidt kød."}
+ ]
+}
