@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#2b6a45">
 <title>I nostri vini</title>
-<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="I nostri vini"><meta name="theme-color" content="#2b6a45"><link rel="apple-touch-icon" href="img/icon-180.png"><link rel="icon" href="img/icon-180.png"><link rel="manifest" href="manifest.json"><script src="shim.js?v=1797942074"></script>
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="I nostri vini"><meta name="theme-color" content="#2b6a45"><link rel="apple-touch-icon" href="img/icon-180.png"><link rel="icon" href="img/icon-180.png"><link rel="manifest" href="manifest.json"><script src="shim.js?v=1797942209"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap" rel="stylesheet">
 <style>
@@ -143,7 +143,8 @@ body.deep .dock{transform:translateY(140%);opacity:0;pointer-events:none}
 <style>
 #detail{z-index:30;visibility:hidden;background:transparent;transform-origin:0 0}
 #detail.on{visibility:visible;background:var(--g)}
-#detail .dc{background:var(--g);min-height:40vh}
+#detail .dc{background:var(--g);min-height:40vh;position:relative}
+.dedit{position:absolute;top:20px;right:16px;z-index:2}.dc .bul{padding-right:50px}
 #detail .hero,#detail .dc,#detail .ov,#detail .meta,#detail .dnav{will-change:opacity,transform}
 .fly{position:fixed;left:0;top:0;z-index:35;overflow:hidden;pointer-events:none;transform-origin:0 0;will-change:transform;backface-visibility:hidden}
 .fly img{width:100%;height:100%;object-fit:cover;display:block}
@@ -219,7 +220,7 @@ h4{font-weight:600;font-stretch:68%;text-transform:uppercase;font-size:15px;colo
 .editl{display:block;margin:30px auto 0;height:44px;color:#fff;font-size:14px;font-stretch:115%;font-weight:300;text-decoration:underline;text-underline-offset:5px;text-decoration-color:var(--line)}
 </style>
 <section class="view" id="detail" aria-label="Vin">
- <div class="dnav"><button class="gb" id="back" aria-label="Tilbage"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><span class="gp cnt" id="cnt"></span><div class="dr"><button class="gb" id="share" aria-label="Del"><svg viewBox="0 0 24 24"><path d="M12 15V3M7.5 7.5 12 3l4.5 4.5M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></svg></button><button class="gb" id="edit" aria-label="Redigér"><svg viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16z"/></svg></button></div></div>
+ <div class="dnav"><button class="gb" id="back" aria-label="Tilbage"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><span class="gp cnt" id="cnt"></span><div class="dr"><button class="gb" id="share" aria-label="Del"><svg viewBox="0 0 24 24"><path d="M12 15V3M7.5 7.5 12 3l4.5 4.5M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></svg></button></div></div>
 <div id="shBd"></div><div id="shSheet" class="glass" role="dialog" aria-label="Del vin"><div class="grip"></div><div class="shp"><img id="shImg" alt=""><span id="shWait">Laver kort…</span></div><div class="sha"><button id="shGo"><svg viewBox="0 0 24 24"><path d="M12 15V3M7.5 7.5 12 3l4.5 4.5M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></svg><span>Del</span></button><button id="shCopy"><svg viewBox="0 0 24 24"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg><span>Kopiér link</span></button><button id="shSave"><svg viewBox="0 0 24 24"><path d="M12 4v11M7.5 10.5 12 15l4.5-4.5M5 20h14"/></svg><span>Gem billede</span></button></div></div>
  <div id="dbody"></div>
 </section>
@@ -509,7 +510,7 @@ function paint(w){
  $("dbody").innerHTML=`<div class="hero studio">${p?`<img src="${img(p.id)}" alt="">`:bottle}
   <div class="ov"><p class="pr">${esc(w.producer)}</p><h2 class="x">${esc(w.name)}</h2></div>
   <div class="meta"><span class="l">${[w.type,w.vintage].filter(Boolean).map(x=>`<span class="gp">${esc(x)}</span>`).join("")}</span>${w.price?`<span class="gp big">${esc(kr(w.price))}</span>`:""}</div></div>
- <div class="dc">
+ <div class="dc"><button class="gb dedit" id="edit" aria-label="Redigér"><svg viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16z"/></svg></button>
   <ul class="bul">${bullets(w).map(x=>`<li class="rv" ${D()}>${esc(x)}</li>`).join("")}</ul>
   <div class="box rv" ${D()}><h4>Smagsprofil</h4>${SCALES.map(([k,a,b],i)=>`<div class="sc"><span>${a}</span><div class="tr"><b>${"<span></span>".repeat(7)}</b>${sc[k]?`<i style="--x:${(sc[k]-1)/6*100};--d:${i}"></i>`:""}</div><span class="r">${b}</span></div>`).join("")}${has?"":`<p class="miss">Prikkerne fra Vintro mangler endnu.</p>`}</div>
   <div class="acts rv" ${D()}><div class="step"><button data-s="-1" aria-label="Én færre">−</button><output>${esc(w.stock||0)} stk</output><button data-s="1" aria-label="Én mere">+</button></div>${okUrl(w.shopUrl)?`<a class="go" href="${esc(w.shopUrl)}" target="_blank" rel="noopener">Se hos ${esc(w.shop||"butikken")} ↗</a>`:`<span class="go no">Intet link</span>`}</div>
@@ -614,7 +615,7 @@ function route(){
 addEventListener("hashchange",route);
 const goBack=()=>{if(location.hash)history.length>1?history.back():(location.hash="")};
 $("back").onclick=goBack;
-$("edit").onclick=()=>{const w=wines.find(x=>x.id===cur);if(w)openEdit(w)};
+$("dbody").addEventListener("click",e=>{if(!e.target.closest("#edit"))return;const w=wines.find(x=>x.id===cur);if(w)openEdit(w)});
 /* ---- del en vin ---- */
 {const sh=$("shSheet"),bd=$("shBd"),im=$("shImg"),wt=$("shWait");let card=null,shW=null;
  const url=w=>location.origin+location.pathname+"#vin-"+w.id;
@@ -778,7 +779,7 @@ setTimeout(()=>document.body.classList.remove("intro"),7000);db.collection("wine
 window.APP={get wines(){return wines},get cur(){return cur},img,esc,kr,SCALES,$,openEdit};
 }
 </script>
-<script src="extras.js?v=1797942074"></script>
+<script src="extras.js?v=1797942209"></script>
 <script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
 </body>
 </html>
